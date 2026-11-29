@@ -34,7 +34,7 @@ screenshots:
       QuotaStation tray quick panel showing current quota percentages and reset countdowns for each provider.
     caption: Tray quick panel with resets at a glance
 shipped:
-  version: v1.4.1
-  date: 2026-09-30T12:55:10Z
+  version: v1.5.2
+  date: 2026-11-29T07:05:16Z
   note: >-
-    Quota restarts missed while the app was closed are recovered at startup, and abandoned devices can be forgotten in Settings.
+    Codex history reads newer Codex session logs again, and stored costs are recalculated when pricing changes.

@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - Publish `/.well-known/security.txt` with vulnerability-reporting contacts
 
+### Changed
+
+- Refresh Recently shipped for the latest release of all five projects
+
 ### Security
 
 - Enforce a content security policy and send security headers on every page

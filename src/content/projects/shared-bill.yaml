@@ -29,7 +29,7 @@ screenshots:
       Shared Bill settlement tab showing a minimal transfer plan and a per-person paid, shared, and net balance table.
     caption: Settlement plan and per-person balances
 shipped:
-  version: v1.7.3
-  date: 2026-09-30T12:49:02Z
+  version: v1.7.4
+  date: 2026-11-29T06:54:47Z
   note: >-
-    First-sign-in password setup, with hosted sessions that hold up across network interruptions and group switches.
+    The hosted app enforces a content security policy, and its API is rate-limited.

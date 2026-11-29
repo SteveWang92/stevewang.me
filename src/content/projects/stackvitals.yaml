@@ -36,7 +36,7 @@ screenshots:
       StackVitals collector diagnostics showing run history and provider health status.
     caption: Collector diagnostics across providers
 shipped:
-  version: v1.7.11
-  date: 2026-09-30T12:41:21Z
+  version: v1.10.0
+  date: 2026-11-29T06:56:52Z
   note: >-
-    Collector configuration keeps the monitored inventory in sync, with redirect-aware health checks and retired provider data removed.
+    The generated CSP accepts custom-domain and self-hosted Supabase URLs, and spend charts cover the whole billing period.

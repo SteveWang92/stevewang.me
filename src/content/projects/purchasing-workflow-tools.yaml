@@ -29,7 +29,7 @@ sections:
     body: >-
       Python, FastAPI, React, TypeScript, pywebview desktop shell, SQLite, Pandas, OpenPyXL, Excel/ODS import, and CSV/XLSX/PDF export.
 shipped:
-  version: v3.7.0
-  date: 2026-10-01T03:09:28Z
+  version: v5.0.0
+  date: 2026-11-27T01:55:46Z
   note: >-
-    A daily list gathers blocking issues, due claims, and must-order lines, and past orders are checked against what shipped.
+    Claims track review, credit-note, offset, and dispute dates, and a supplier can be ordered ahead of schedule.
