@@ -352,6 +352,7 @@ a {
 
 .project-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   padding-bottom: 80px;
 }
@@ -374,6 +375,7 @@ a {
 
 .project-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   margin-top: 18px;
 }
@@ -776,8 +778,13 @@ a {
     display: none;
   }
 
+  .nav {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+
   .nav a {
-    padding: 8px 9px;
+    padding: 8px 7px;
   }
 
   .site-footer {

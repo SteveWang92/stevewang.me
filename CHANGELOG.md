@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Note QuotaStation's refreshable pricing catalog and how each client's quota is read
 - List Astro, Cloudflare Pages and DNS, security headers, and release automation among skills
 
+### Fixed
+
+- Remove sideways scrolling on narrow phone screens
+
 ### Security
 
 - Enforce a content security policy and send security headers on every page
