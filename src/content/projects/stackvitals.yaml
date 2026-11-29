@@ -12,13 +12,13 @@ sections:
       Self-hosted dashboard for solo developers, combining uptime, deploy health, cloud cost, AI/CI usage, and domain status. A Needs Attention panel surfaces each warning with its project, provider, and error detail.
   - heading: Collectors
     body: >-
-      Scheduled, opt-in adapters cover HTTP, Amplify, GitHub Actions, Cloudflare, AWS cost and backend status, Supabase health, Resend verification, and OpenAI usage. Collector configuration owns the active inventory, while retained snapshots power 30-day health, spend, and usage trends.
+      Scheduled, opt-in adapters cover HTTP health, Amplify, Cloudflare Pages, and GitHub Actions deploys, Cloudflare domains, AWS cost and Cognito/DynamoDB backend status, Supabase health, Resend verification, and OpenAI usage. The collector can assume its AWS role through GitHub OIDC, collector configuration owns the active inventory, and retained snapshots power 30-day health, spend, and usage trends.
   - heading: Data Safety
     body: >-
-      Collectors store aggregate signals only — never raw app records. Frontend login gates the dashboard before data renders, and Supabase RLS restricts reads to approved users.
+      Collectors store aggregate signals only — never raw app records. Frontend login gates the dashboard before data renders, and Supabase RLS restricts reads to approved users. Amplify and Cloudflare Pages deployments send a content security policy and security headers generated from one script, which adds a custom-domain or self-hosted Supabase URL to the policy.
   - heading: Tech Stack
     body: >-
-      React, Vite, TypeScript, Supabase Auth with row-level security, scheduled GitHub Actions collectors, AWS Amplify Hosting, Astro Starlight project site, and Vitest with mocked provider tests.
+      React, Vite, TypeScript, Supabase Auth with row-level security, scheduled GitHub Actions collectors, AWS Amplify Hosting, a Cloudflare Pages demo, an Astro Starlight project site, and Vitest with mocked provider tests.
 links:
   - label: stackvitals.dev
     href: https://stackvitals.dev

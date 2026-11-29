@@ -1,10 +1,10 @@
 order: 6
 title: Ordering Dashboard
 category: Purchasing workflow app
-status: Private release · v3.7
+status: Private release · v5.0
 featured:
   summary: >-
-    Desktop purchasing app with Excel/ODS import, supplier and item rules, cycle-aware recommendations, supplier order emails, claims tracking, and weekly sales reporting in the same app.
+    Desktop purchasing app with Excel/ODS import, supplier and item rules, cycle-aware recommendations, a multi-week order plan, supplier order emails, claims tracking, and weekly sales reporting in the same app.
   linkLabel: View scope
 sections:
   - heading: Goal
@@ -12,19 +12,19 @@ sections:
       Speed up low-stock ordering decisions that are possible in Excel but slow to prepare and check by hand.
   - heading: Import & Tracking
     body: >-
-      Imports checklist, stock level, sales, stock movement, price/cost, and supplier data from Excel or ODS into local SQLite, with several workbooks picked or dropped in one run. Configurable groups support different workbook layouts.
+      Imports checklist, stock level, sales, stock movement, purchase order, price/cost, and supplier data from Excel or ODS into local SQLite, with several workbooks picked, dropped, or sent from the Explorer right-click menu in one run. Import checks flag unit and carton mismatches, configurable groups support different workbook layouts, and the database is backed up before every upgrade or restore.
   - heading: Ordering & Review
     body: >-
-      Calculates quantities from demand, target cover in weeks, reserve quantities, MOQ, packaging constraints, and order cycles. Lines are marked as must-order or able to wait, and a weekly inter-branch replenishment order is rounded to layers or pallets over safety stock, then checked afterwards against what shipped. A daily list opens on the day's first launch with blocking issues, due claims, and urgent lines. Buyers can adjust commitments, keep notes and rules, review trends, and safely remove backed-up imports.
+      Calculates quantities from demand, target cover in weeks, reserve quantities, MOQ, packaging constraints, and order cycles, counting stock on order by each purchase order's arrival date. An Order Plan lists every supplier's orders for the coming weeks, several planned deliveries can be placed at once, and a supplier can be ordered ahead of its schedule. Lines are marked as must-order or able to wait, and a weekly inter-branch replenishment order is rounded to layers or pallets over safety stock, then checked afterwards against what shipped. A daily list opens on the day's first launch with blocking issues, due claims, urgent lines, and expected orders not yet imported.
   - heading: Weekly Reporting
     body: >-
-      The weekly sales reporting app now lives in the same tab strip and the same database, so one sales export feeds purchasing and the weekly report. Regional dashboards, per-brand views, and formatted report workbooks come out of that shared history.
+      The weekly sales reporting app lives in the same tab strip and the same database, so one sales export feeds purchasing and the weekly report. Regional dashboards, per-brand views, weekly clearance-item tracking, and formatted report workbooks ending on a chosen week come out of that shared history.
   - heading: Claims & Rebates
     body: >-
-      A Claims tab tracks supplier credit claims, rebates, and other claims with a chase schedule, settlement records, and a short-paid total. A supplier can carry several rebates, each reminded for every unclaimed period. Chases due are surfaced on the tab, in a header banner, and in the daily list, and a rebate claim email opens prefilled in the desktop mail client.
+      A Claims tab tracks supplier credit claims, rebates, and other claims from draft to settlement, each numbered by year with its own PDF, a chase schedule, review, credit-note, offset, and dispute dates, and a short-paid total. A supplier can carry several rebates, each reminded for every unclaimed period, and one rebate claim can cover a run of periods. Chases due surface on the tab, in a header banner, in the daily list, and on a printable chase sheet, and a rebate claim email opens prefilled with its number and settlement terms.
   - heading: Output
     body: >-
-      Exports draft orders, supplier PDFs, and styled low-stock workbooks by buying group. A supplier's order can be adjusted line by line and confirmed before it opens as a prefilled email.
+      Exports draft orders, supplier PDFs, and styled low-stock workbooks by buying group. A supplier's order can be adjusted line by line against recent sales averages and confirmed before it opens as a prefilled email, with one purchase order per planned delivery.
   - heading: Tech Stack
     body: >-
       Python, FastAPI, React, TypeScript, pywebview desktop shell, SQLite, Pandas, OpenPyXL, Excel/ODS import, and CSV/XLSX/PDF export.

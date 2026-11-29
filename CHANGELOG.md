@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - Refresh Recently shipped for the latest release of all five projects
+- Describe the Ordering Dashboard at v5.0 with its order plan and full claim lifecycle
+- Note StackVitals' generated security headers, Cloudflare Pages deploys, and GitHub OIDC collector role
+- Note QuotaStation's refreshable pricing catalog and how each client's quota is read
 
 ### Security
 

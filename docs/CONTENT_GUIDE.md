@@ -111,14 +111,16 @@ projects. The card links stackvitals.dev, the stackvitals.app demo, and the GitH
 
 - Uptime, deploy health, cloud cost, AI/CI usage, and domain status
 - Opt-in adapters for HTTP health, deploy status (Amplify, GitHub Actions workflows,
-  Cloudflare Pages), AWS Cost Explorer, Supabase, Resend, OpenAI, GitHub Actions CI, and
-  Cloudflare domains
+  Cloudflare Pages), AWS Cost Explorer, AWS app backends (Cognito, DynamoDB), Supabase,
+  Resend, OpenAI, GitHub Actions CI, and Cloudflare domains
 - Needs Attention panel with project, provider, and error detail; 30-day response-time and
   uptime history; spend and usage trends
 - Resend reports sending-domain verification only — delivery counts are not collectable, so it
   is never described as email delivery stats
 - Aggregate-only collection, Supabase Auth with row-level security, scheduled GitHub Actions
   collectors, single-owner by design, AGPL-3.0
+- Amplify and Cloudflare Pages deployments send a generated content security policy and
+  security headers, which take in a custom-domain or self-hosted Supabase URL
 
 ### QuotaStation
 
@@ -127,7 +129,9 @@ carries a GitHub link, a link to the latest release, and the two `--demo` screen
 README.
 
 - Live subscription quota windows, reset times, historical token usage, model activity, and
-  API-equivalent cost for Codex and Claude Code over one normalized snapshot
+  API-equivalent cost for Codex and Claude Code over one normalized snapshot; Codex is read
+  through its CLI, and Claude Code quota through its optional status line
+- Costs priced from an embedded catalog that Settings can refresh, with stored costs settled
 - Tray quick panel, optional taskbar widget, dashboard, and a Claude Code status line laid out
   in Settings
 - Usage by day or by session, multi-machine usage and reset history through a shared folder, a
@@ -161,6 +165,8 @@ The current automation focus, built from daily purchasing work.
   Excel/ODS workbooks into local SQLite, several files in one run
 - Order quantities from target cover in weeks, reserve quantities, supplier MOQ, layer/pallet
   pricing, and packaging constraints, with category order-day cycles and a grouped summary
+- An Order Plan of every supplier's orders for the coming weeks, with stock on order counted
+  by purchase-order arrival date and suppliers orderable ahead of schedule
 - Must-order versus can-wait marking, a per-item cover cap, and committed quantities that net
   down recommendations
 - A weekly inter-branch replenishment order rounded to layers or pallets over safety stock,
@@ -169,7 +175,8 @@ The current automation focus, built from daily purchasing work.
   launch
 - Supplier order emails adjusted line by line and confirmed before they open; CSV/XLSX/PDF
   output and low-stock workbooks by buying group
-- Claims tracking with several rebates per supplier and reminders for every unclaimed period
+- Claims tracked from draft to settlement with numbered PDFs, review, credit-note, offset, and
+  dispute dates, several rebates per supplier, and reminders for every unclaimed period
 - Weekly sales reporting as a tab over the same database, so one sales import feeds purchasing
   and the weekly report
 

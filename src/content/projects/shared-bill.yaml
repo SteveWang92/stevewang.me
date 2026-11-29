@@ -18,7 +18,7 @@ sections:
       Owner-only desktop JSON import keeps the original Electron data path useful while moving shared records into the hosted backend.
   - heading: Tech Stack
     body: >-
-      React, Vite, TypeScript, AWS Amplify Hosting, Cognito, API Gateway, Lambda, DynamoDB, CDK, Electron, a shared settlement core, and Vitest unit/UI tests.
+      React, Vite, TypeScript, AWS Amplify Hosting with a content security policy and security headers, Cognito, rate-limited API Gateway, Lambda, DynamoDB, CDK, Electron, a shared settlement core, and Vitest unit/UI tests.
 screenshots:
   - src: /assets/sharebill-expenses.png
     alt: >-

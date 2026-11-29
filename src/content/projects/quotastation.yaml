@@ -9,13 +9,13 @@ featured:
 sections:
   - heading: Purpose
     body: >-
-      Local-first monitoring for AI coding subscriptions, bringing live quota windows and reset times together with historical token usage, model activity, and API-equivalent cost. Released under AGPL-3.0, with a per-user Windows installer attached to every published version.
+      Local-first monitoring for AI coding subscriptions, bringing live quota windows and reset times together with historical token usage, model activity, and API-equivalent cost. Costs are priced from an embedded catalog that Settings can refresh for newly released models, and a stored cost stays settled when a later catalog reprices it. Released under AGPL-3.0, with a per-user Windows installer attached to every published version.
   - heading: Windows Surfaces
     body: >-
       A tray quick panel with a compact density option, optional taskbar widget, dashboard, and Claude Code status line share one Codex and Claude Code snapshot. The status line's segments, rows, and colours are laid out in Settings with a live preview. The dashboard charts tokens, cost, model mix, quota, and reset history, reads usage by day or by session, and combines usage from multiple machines through a shared folder. Reset history names the devices that detected each restart and recovers restarts missed while the app was closed. Dates follow a chosen time zone, with an optional internet-time check that corrects countdowns on a drifting clock. Alerts cover low quota, unavailable providers, and resets, and a provider whose quota is not worth tracking can be switched off without losing its usage history.
   - heading: Data Safety
     body: >-
-      Reads data already published by local clients and keeps history in SQLite. Access is read-only; prompts, source code, credentials, and session content never leave the machine, and exported diagnostics are redacted.
+      Reads Codex quota and usage through the official Codex CLI and Claude Code usage from its local logs, with Claude Code quota arriving through its optional status line. History stays in SQLite and access is read-only; prompts, source code, credentials, and session content never leave the machine, each window is granted only the system permissions it uses, and exported diagnostics are redacted.
   - heading: Tech Stack
     body: >-
       Tauri 2, Rust, React, TypeScript, SQLite, Windows taskbar and notification APIs, and a provider-adapter architecture.

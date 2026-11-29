@@ -18,7 +18,7 @@ sections:
       Receipt photos prefill litres, pump price, fuel grade, brand, station, and purchase time across Australian and Chinese formats, and a dashboard photo fills the odometer reading with a cropped preview. Settings breaks cloud token usage down by model with an estimated cost.
   - heading: Tech Stack
     body: >-
-      React, TypeScript, Vite, Vitest, Electron portable build, AWS Amplify Hosting, Cognito auth, AppSync/DynamoDB data, Lambda receipt extraction.
+      React, TypeScript, Vite, Vitest, Electron portable build, AWS Amplify Hosting with a content security policy and security headers, Cognito auth, AppSync/DynamoDB data, Lambda receipt extraction.
 screenshots:
   - src: /assets/fueltracker-overview.png
     alt: >-
