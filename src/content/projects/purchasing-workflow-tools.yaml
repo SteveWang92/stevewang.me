@@ -1,0 +1,35 @@
+order: 6
+title: Ordering Dashboard
+category: Purchasing workflow app
+status: Private release · v3.7
+featured:
+  summary: >-
+    Desktop purchasing app with Excel/ODS import, supplier and item rules, cycle-aware recommendations, supplier order emails, claims tracking, and weekly sales reporting in the same app.
+  linkLabel: View scope
+sections:
+  - heading: Goal
+    body: >-
+      Speed up low-stock ordering decisions that are possible in Excel but slow to prepare and check by hand.
+  - heading: Import & Tracking
+    body: >-
+      Imports checklist, stock level, sales, stock movement, price/cost, and supplier data from Excel or ODS into local SQLite, with several workbooks picked or dropped in one run. Configurable groups support different workbook layouts.
+  - heading: Ordering & Review
+    body: >-
+      Calculates quantities from demand, target cover in weeks, reserve quantities, MOQ, packaging constraints, and order cycles. Lines are marked as must-order or able to wait, and a weekly inter-branch replenishment order is rounded to layers or pallets over safety stock, then checked afterwards against what shipped. A daily list opens on the day's first launch with blocking issues, due claims, and urgent lines. Buyers can adjust commitments, keep notes and rules, review trends, and safely remove backed-up imports.
+  - heading: Weekly Reporting
+    body: >-
+      The weekly sales reporting app now lives in the same tab strip and the same database, so one sales export feeds purchasing and the weekly report. Regional dashboards, per-brand views, and formatted report workbooks come out of that shared history.
+  - heading: Claims & Rebates
+    body: >-
+      A Claims tab tracks supplier credit claims, rebates, and other claims with a chase schedule, settlement records, and a short-paid total. A supplier can carry several rebates, each reminded for every unclaimed period. Chases due are surfaced on the tab, in a header banner, and in the daily list, and a rebate claim email opens prefilled in the desktop mail client.
+  - heading: Output
+    body: >-
+      Exports draft orders, supplier PDFs, and styled low-stock workbooks by buying group. A supplier's order can be adjusted line by line and confirmed before it opens as a prefilled email.
+  - heading: Tech Stack
+    body: >-
+      Python, FastAPI, React, TypeScript, pywebview desktop shell, SQLite, Pandas, OpenPyXL, Excel/ODS import, and CSV/XLSX/PDF export.
+shipped:
+  version: v3.7.0
+  date: 2026-10-01T03:09:28Z
+  note: >-
+    A daily list gathers blocking issues, due claims, and must-order lines, and past orders are checked against what shipped.

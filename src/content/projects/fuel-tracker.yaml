@@ -1,0 +1,35 @@
+order: 4
+title: Fuel Tracker
+category: Personal product
+status: Private release
+featured:
+  summary: >-
+    Fuel logging with AI receipt extraction, shipped as a cloud web app and a portable desktop build with English/Chinese UI.
+  linkLabel: Read project notes
+sections:
+  - heading: Problem
+    body: >-
+      Off-the-shelf fuel apps felt heavy and missed wanted features, so refill records never stayed consistent.
+  - heading: Solution
+    body: >-
+      Cloud web and portable Windows builds share AI-assisted logging, English/Chinese UI, and independent region, currency, and unit settings. Advisory history checks flag likely mistakes, missed fills, and unusual consumption, and history filters by date range, grade, brand, and station with free-text search across brand, station, and notes. Fills can be deleted in bulk and exported to CSV and imported back, and forms, dialogs, and charts work fully by keyboard and screen reader.
+  - heading: AI Extraction
+    body: >-
+      Receipt photos prefill litres, pump price, fuel grade, brand, station, and purchase time across Australian and Chinese formats, and a dashboard photo fills the odometer reading with a cropped preview. Settings breaks cloud token usage down by model with an estimated cost.
+  - heading: Tech Stack
+    body: >-
+      React, TypeScript, Vite, Vitest, Electron portable build, AWS Amplify Hosting, Cognito auth, AppSync/DynamoDB data, Lambda receipt extraction.
+screenshots:
+  - src: /assets/fueltracker-overview.png
+    alt: >-
+      Fuel Tracker overview showing consumption, cost, distance, and recent activity.
+    caption: Overview metrics and recent activity
+  - src: /assets/fueltracker-ai-entry.png
+    alt: >-
+      Fuel Tracker add-fill screen showing AI receipt extraction filling fuel details.
+    caption: AI-assisted receipt entry
+shipped:
+  version: v1.9.0
+  date: 2026-09-30T12:23:16Z
+  note: >-
+    The odometer is read from a dashboard photo with AI, alongside a full keyboard and screen-reader accessibility pass.

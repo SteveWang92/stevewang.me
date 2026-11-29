@@ -49,8 +49,10 @@ Makes the positioning obvious within the first viewport:
 
 The core evidence page. Each card covers problem or purpose, solution, features, tech stack,
 status, and links when available. Cards: Digital Signage CMS, StackVitals, QuotaStation, Fuel
-Tracker, Shared Bill, and Ordering Dashboard. Each card has an `id` anchor the home page links
-to. Sales analytics work is represented on `/lab/`, not as a project card.
+Tracker, Shared Bill, and Ordering Dashboard. Each card's file name in the collection is its
+`id` anchor, which the home page links to; the home page's featured previews and Recently
+shipped strip are built from the same entries. Sales analytics work is represented on `/lab/`,
+not as a project card.
 
 ### Experience
 
@@ -199,9 +201,11 @@ cards. Design tokens live in `:root` in `src/styles/global.css`.
 
 ## Scope
 
-A static Astro site with hard-coded HTML content, no runtime dependencies, and static build
-output. Out of scope: blog, CMS, contact form, photo gallery, authentication, analytics
-backend, dynamic project database, and a tool hosting platform.
+A static Astro site with no runtime dependencies and static build output. Project cards are
+data in the `projects` content collection (`src/content/projects/*.yaml`, one file per card)
+rendered by one `ProjectCard` template; the rest of the content is hard-coded HTML. Out of
+scope: blog, CMS, contact form, photo gallery, authentication, analytics backend, dynamic
+project database, and a tool hosting platform.
 
 ## Skill taxonomy
 

@@ -1,5 +1,12 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+// Recently shipped: every project with a release, newest release first.
+const shipped = projects
+  .filter((project) => project.data.shipped)
+  .sort((a, b) => b.data.shipped!.date.getTime() - a.data.shipped!.date.getTime());
 ---
 
 <BaseLayout
@@ -47,42 +54,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <a href="/projects/">All projects</a>
       </div>
       <div class="project-grid">
-        <article class="project-card">
-          <div class="project-meta">Full-stack product</div>
-          <h3>Digital Signage CMS</h3>
-          <p>CMS work across permissions, Stripe payments, CI/CD, templates, and built-in editing.</p>
-          <a href="/projects/#digital-signage-cms">Read project notes</a>
-        </article>
-        <article class="project-card">
-          <div class="project-meta">Open-source dashboard</div>
-          <h3>StackVitals</h3>
-          <p>Self-hosted operations dashboard for side projects — uptime, deploy health, cloud cost, AI/CI usage, and domain status in one lightweight view.</p>
-          <a href="/projects/#stackvitals">View project</a>
-        </article>
-        <article class="project-card">
-          <div class="project-meta">Open-source Windows app</div>
-          <h3>QuotaStation</h3>
-          <p>Local-first quota, reset, token, and cost monitoring for Codex and Claude Code, with tray, taskbar, dashboard, and configurable status-line surfaces. Open source, with a Windows installer on every release.</p>
-          <a href="/projects/#quotastation">View project</a>
-        </article>
-        <article class="project-card">
-          <div class="project-meta">Personal product</div>
-          <h3>Fuel Tracker</h3>
-          <p>Fuel logging with AI receipt extraction, shipped as a cloud web app and a portable desktop build with English/Chinese UI.</p>
-          <a href="/projects/#fuel-tracker">Read project notes</a>
-        </article>
-        <article class="project-card">
-          <div class="project-meta">Personal web app</div>
-          <h3>Shared Bill</h3>
-          <p>Shared expense tracker with sign-in, groups with member roles and invites, weighted splits, settlement calculation, and completed transfers.</p>
-          <a href="/projects/#shared-bill">Read project notes</a>
-        </article>
-        <article class="project-card">
-          <div class="project-meta">Purchasing workflow app</div>
-          <h3>Ordering Dashboard</h3>
-          <p>Desktop purchasing app with Excel/ODS import, supplier and item rules, cycle-aware recommendations, supplier order emails, claims tracking, and weekly sales reporting in the same app.</p>
-          <a href="/projects/#purchasing-workflow-tools">View scope</a>
-        </article>
+        {projects.map(({ id, data }) => (
+          <article class="project-card">
+            <div class="project-meta">{data.category}</div>
+            <h3>{data.title}</h3>
+            <p>{data.featured.summary}</p>
+            <a href={`/projects/#${id}`}>{data.featured.linkLabel}</a>
+          </article>
+        ))}
       </div>
     </section>
 
@@ -90,31 +69,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div class="shipped-card">
         <span class="shipped-title">Recently shipped</span>
         <ul class="shipped-list">
-          <li>
-            <span class="shipped-version">v3.7.0</span>
-            <a href="/projects/#purchasing-workflow-tools">Ordering Dashboard</a>
-            <p>A daily list gathers blocking issues, due claims, and must-order lines, and past orders are checked against what shipped.</p>
-          </li>
-          <li>
-            <span class="shipped-version">v1.4.1</span>
-            <a href="/projects/#quotastation">QuotaStation</a>
-            <p>Quota restarts missed while the app was closed are recovered at startup, and abandoned devices can be forgotten in Settings.</p>
-          </li>
-          <li>
-            <span class="shipped-version">v1.7.3</span>
-            <a href="/projects/#shared-bill">Shared Bill</a>
-            <p>First-sign-in password setup, with hosted sessions that hold up across network interruptions and group switches.</p>
-          </li>
-          <li>
-            <span class="shipped-version">v1.7.11</span>
-            <a href="/projects/#stackvitals">StackVitals</a>
-            <p>Collector configuration keeps the monitored inventory in sync, with redirect-aware health checks and retired provider data removed.</p>
-          </li>
-          <li>
-            <span class="shipped-version">v1.9.0</span>
-            <a href="/projects/#fuel-tracker">Fuel Tracker</a>
-            <p>The odometer is read from a dashboard photo with AI, alongside a full keyboard and screen-reader accessibility pass.</p>
-          </li>
+          {shipped.map(({ id, data }) => (
+            <li>
+              <span class="shipped-version">{data.shipped!.version}</span>
+              <a href={`/projects/#${id}`}>{data.title}</a>
+              <p>{data.shipped!.note}</p>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

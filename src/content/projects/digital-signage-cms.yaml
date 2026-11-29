@@ -1,0 +1,21 @@
+order: 1
+title: Digital Signage CMS
+category: Full-stack product
+status: Production work
+featured:
+  summary: >-
+    CMS work across permissions, Stripe payments, CI/CD, templates, and built-in editing.
+  linkLabel: Read project notes
+sections:
+  - heading: Scope
+    body: >-
+      Production CMS for digital signage content, screens, assets, templates, editing, permissions, billing, and deployment workflows.
+  - heading: Owned Work
+    body: >-
+      Permission control, Stripe payment setup, related CMS flows, CI/CD pipeline work, backend APIs, database changes, and production support.
+  - heading: Also Supported
+    body: >-
+      CRM sync, screen monitoring notifications, Electron support, and Android/Tizen TV app maintenance.
+  - heading: Tech Stack
+    body: >-
+      React, TypeScript, Node.js, MySQL, Stripe API, Ontraport CRM, Docker, Nginx, CircleCI, Bitbucket Pipelines, AWS EC2.
