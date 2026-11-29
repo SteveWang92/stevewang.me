@@ -219,21 +219,23 @@ project database, and a tool hosting platform.
 Skills on `/experience/` are curated by confidence and purpose: the strongest capabilities
 first, and technologies used before grouped as working exposure.
 
-- **Core engineering:** Python, JavaScript, TypeScript, React, Redux / state management, React
-  Router, Node.js, REST API design, authentication / authorization, role-based access control,
-  form validation, file upload handling, image upload / asset management.
+- **Core engineering:** Python, JavaScript, TypeScript, React, Astro, Redux / state management,
+  React Router, Node.js, REST API design, authentication / authorization, role-based access
+  control, form validation, file upload handling, image upload / asset management.
 - **Backend & data:** MySQL, SQLite, Supabase (Auth, Postgres, row-level security), database
   schema design, database migration, CSV / Excel automation, report generation, data
   import/export, Pandas, NumPy, Swagger / OpenAPI, cron jobs.
-- **Production systems:** AWS Amplify, serverless AWS (Cognito, AppSync, DynamoDB, Lambda),
-  AWS EC2, S3, Route 53 / DNS, AWS-hosted web apps, Linux server administration, Ubuntu /
+- **Production systems:** AWS Amplify, serverless AWS (Cognito, API Gateway, AppSync, DynamoDB,
+  Lambda, AWS CDK), AWS EC2, S3, Route 53 / DNS, Cloudflare Pages and DNS, content security
+  policy and security headers, AWS-hosted web apps, Linux server administration, Ubuntu /
   CentOS, Bash / shell scripting, Docker, Docker Compose, Nginx, Git, GitHub, Bitbucket, GitHub
-  Actions, CircleCI, Bitbucket Pipelines.
+  Actions, Dependabot and release automation, CircleCI, Bitbucket Pipelines.
 - **Product integrations:** Stripe payment integration, subscription / license workflow, API
   integration, email notification systems, background jobs / scheduled tasks, monitoring /
   alerting, release management, environment configuration.
 - **Interface & devices:** admin dashboard UI, CMS development, digital signage systems,
-  device/screen management, Electron desktop apps, mobile-responsive UI, charting / data
+  device/screen management, Electron desktop apps, pywebview and PySide6 desktop apps, Tauri 2
+  and Rust with Windows taskbar integration, mobile-responsive UI, charting / data
   visualization, React Testing Library, ESLint / Prettier, SASS / SCSS.
 - **Working exposure:** CloudFront, webhooks, query optimization, log analysis, Nginx reverse
   proxy, SSL / HTTPS setup, Android TV and Samsung Tizen app support, AI API integration /
