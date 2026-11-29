@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Note StackVitals' generated security headers, Cloudflare Pages deploys, and GitHub OIDC collector role
 - Note QuotaStation's refreshable pricing catalog and how each client's quota is read
 - List Astro, Cloudflare Pages and DNS, security headers, and release automation among skills
+- Show QuotaStation's current dashboard, with its day and session views, in the screenshot
 
 ### Fixed
 
