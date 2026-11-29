@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title="Lab - Steve Wang"
-  description="Smaller automation from Steve Wang's purchasing and sales reporting work — a weekly sales reporting app, lapsed-customer reports, promotion impact reports, and spreadsheet extraction scripts."
+  description="Smaller automation from Steve Wang — a weekly sales reporting app, lapsed-customer reports, promotion impact reports, spreadsheet extraction scripts, a multi-repo release tool, and a Windows battery tray utility."
   current="lab"
 >
   <main>
@@ -12,8 +12,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <h1>Lab</h1>
       <p>
         Smaller pieces of automation from day-to-day purchasing and sales
-        reporting work — not flagship projects. These run privately on
-        internal data, so they are described here rather than hosted.
+        reporting work, plus a few developer tools — not flagship projects.
+        The reporting scripts run privately on internal data, so they are
+        described here rather than hosted.
       </p>
     </section>
 
@@ -233,6 +234,51 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             </p>
           </div>
         </details>
+      </article>
+
+      <article class="detail-card" id="release-tooling">
+        <div class="detail-header">
+          <div>
+            <span class="project-meta">Developer automation</span>
+            <h2>Multi-Repo Release Tool</h2>
+          </div>
+          <span class="status-label">Private · used by every project here</span>
+        </div>
+        <p>
+          A changelog-driven release CLI and dashboard for repositories that share
+          one workflow. It suggests the next version from Conventional Commit
+          subjects, moves the hand-written Unreleased notes under a dated heading,
+          bumps every version file, and opens a reviewed release pull request;
+          shipping merges it, tags the merge, and publishes only after its
+          pre-flight checks pass. A dashboard prints every repository's branches,
+          pull requests and checks, open issues, and Dependabot alerts at once.
+        </p>
+        <p>
+          Releasing several small products by hand meant version fields, changelog
+          headings, and tags drifting apart; one tool keeps them in step and
+          refuses a release it cannot verify.
+        </p>
+      </article>
+
+      <article class="detail-card" id="battery-tray">
+        <div class="detail-header">
+          <div>
+            <span class="project-meta">Windows utility</span>
+            <h2>Peripheral Battery Tray</h2>
+          </div>
+          <span class="status-label">Open source · MIT · v0.2</span>
+        </div>
+        <p>
+          A single portable executable that shows wireless keyboard and mouse
+          battery levels from ASUS ROG and Logitech receivers as tray icons drawn
+          for the taskbar's scale and theme, with a card per device, a time-left
+          estimate from the drain rate, and low- and full-charge notifications.
+          It only sends battery queries and never changes a device setting.
+        </p>
+        <p>
+          The vendors' own companion apps are heavy background suites just to
+          read a battery level; this replaces them with one small tray process.
+        </p>
       </article>
     </section>
   </main>

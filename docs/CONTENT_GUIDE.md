@@ -71,10 +71,11 @@ lives inside the cost change impact tool.
 
 The lighter counterpart to Projects: smaller experiments and automation worth preserving,
 explicitly not headline projects. It is the home for reporting scripts and small tools that
-are not promoted into flagship projects.
+are not promoted into flagship projects, including developer tools such as the multi-repo
+release tool and the peripheral battery tray utility.
 
-- A short purpose line at the top signals the lower altitude and states that the scripts run
-  privately on internal data ("described here, not hosted").
+- A short purpose line at the top signals the lower altitude and states that the reporting
+  scripts run privately on internal data ("described here, not hosted").
 - Each entry is a `.detail-card` with a `project-meta` category eyebrow, a title, a
   `status-label` (for example "Private · in weekly use"), one paragraph on what it does and one
   on why it exists. No screenshots, tech-stack grids, or code links; that lighter weight keeps

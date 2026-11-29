@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Publish `/.well-known/security.txt` with vulnerability-reporting contacts
+- Add Lab entries for a multi-repo release tool and a Windows battery tray utility
 
 ### Changed
 
