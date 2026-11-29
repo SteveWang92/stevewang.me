@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { id, data } = Astro.props.project;
+---
+
+<article class="detail-card" id={id}>
+  <div class="detail-header">
+    <div>
+      <span class="project-meta">{data.category}</span>
+      <h2>{data.title}</h2>
+    </div>
+    <span class="status-label">{data.status}</span>
+  </div>
+  <div class="detail-grid">
+    {data.sections.map((section) => (
+      <div>
+        <h3>{section.heading}</h3>
+        <p>{section.body}</p>
+      </div>
+    ))}
+  </div>
+  {data.links.length > 0 && (
+    <div class="project-links">
+      {data.links.map((link) => (
+        <a href={link.href} target="_blank" rel="noopener">{link.label}</a>
+      ))}
+    </div>
+  )}
+  {data.screenshots.length > 0 && (
+    <div class="demo-strip" aria-label={`${data.title} screenshots`}>
+      {data.screenshots.map((shot) => (
+        <figure>
+          <img src={shot.src} alt={shot.alt} loading="lazy" />
+          <figcaption>{shot.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  )}
+</article>

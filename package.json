@@ -1,6 +1,6 @@
 {
   "name": "stevewang-me",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "description": "Steve Wang's personal project hub — a static Astro site.",
   "keywords": [
     "portfolio",
@@ -31,6 +31,6 @@
     "release:ship": "changedeck ship"
   },
   "dependencies": {
-    "astro": "^7.3.0"
+    "astro": "^7.4.13"
   }
 }

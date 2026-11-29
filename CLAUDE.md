@@ -20,8 +20,9 @@ There are no tests or linters. Verify content/site changes with `npm run build`;
 
 Plain Astro with no integrations or runtime dependencies — keep it that way (no CMS, contact form, analytics backend, or client-side frameworks).
 
-- `src/layouts/BaseLayout.astro` — the one layout: SEO/OG meta, canonical URL (from `site` in `astro.config.mjs`), favicon, wraps pages with `Header`/`Footer`. Pages pass `title`, `description`, and optional `current` ("projects" | "experience") for nav highlighting.
-- `src/pages/` — `index.astro`, `projects.astro`, `tools.astro`, `lab.astro`, `experience.astro`, and `404.astro`. Content is hard-coded HTML by design; project cards on `/projects/` use `id` anchors (e.g. `#purchasing-workflow-tools`) that the home page links to. Internal links use trailing slashes (`/projects/`).
+- `src/layouts/BaseLayout.astro` — the one layout: SEO/OG meta, canonical URL (from `site` in `astro.config.mjs`), favicon, wraps pages with `Header`/`Footer`. Pages pass `title`, `description`, and optional `current` ("projects" | "experience" | "tools" | "lab") for nav highlighting.
+- `src/pages/` — `index.astro`, `projects.astro`, `tools.astro`, `lab.astro`, `experience.astro`, and `404.astro`. Content is hard-coded HTML except the project cards. Internal links use trailing slashes (`/projects/`).
+- `src/content/projects/*.yaml` — the `projects` content collection (schema in `src/content.config.ts`), one file per project card. `src/components/ProjectCard.astro` renders each card on `/projects/`; the home page's featured previews and Recently shipped strip read the same entries. The file name is the card's `id` anchor (e.g. `#purchasing-workflow-tools`), `order` sets card order, and `shipped` holds the Recently shipped version, release date, and note.
 - `src/styles/global.css` — the single stylesheet, imported by the layout. Design tokens are CSS variables in `:root` (teal accent `--accent`, amber `--amber`, 8px `--radius`).
 - `public/sitemap.xml` is hand-maintained — update it when pages are added or removed.
 - Screenshots served by the site live in `public/assets/`.
@@ -36,12 +37,16 @@ Local-only files carry `.local` in the file or folder name and are ignored by `*
 
 General commit, branch, release, security, and working rules live in the user-global `~/.claude/CLAUDE.md`. Project-specific notes:
 
-- **Amplify deploys from `main` on push.** `amplify.yml` at the repository root owns that build — it pins Node 24.18.1, runs `npm run build`, and publishes `dist/` — and takes precedence over whatever build spec the Amplify console still holds.
+- **Amplify deploys from `main` on push.** `amplify.yml` at the repository root owns that build — it pins Node 24.18.1, runs `npm run build`, and publishes `dist/` — and takes precedence over whatever build spec the Amplify console still holds. `customHttp.yml` sets the response security headers, and `security.csp` in `astro.config.mjs` emits a per-page CSP meta tag hashing every inline script and style; an external script or style source must be added there.
 - **Releases** run through the globally installed `changedeck` CLI via the active release
   skill; `changedeck.json` lists the version fields, and the shared `prep` / `reversion` /
   `ship` workflow lives only in Steve's global guidance.
 - **Release prompt:** the live site changes only when `main` does, so after any user-visible
   content change lands on `dev`, remind Steve that `## [Unreleased]` in `CHANGELOG.md` is
   waiting for a release; release only when he asks.
+- **Commit types:** site content is the product, so a user-visible content change under
+  `src/` or `public/` is `feat:` (or `fix:` for a correction such as a wrong link or typo),
+  which makes `changedeck` suggest a minor release. `docs:` is only for repository
+  documentation such as `CLAUDE.md`, `docs/CONTENT_GUIDE.md`, and `README.md`.
 - **Changelog:** `CHANGELOG.md` is the release history; its wording rules live in Steve's global `CLAUDE.md`. `release:prep` finalizes the `[Unreleased]` section into a versioned entry and maintains the compare links.
 - A legacy `production` branch exists — it is **not** the deploy branch; do not use or reference it.

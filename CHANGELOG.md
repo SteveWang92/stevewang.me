@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-11-29
+
+### Added
+
+- Publish `/.well-known/security.txt` with vulnerability-reporting contacts
+- Add Lab entries for a multi-repo release tool and a Windows battery tray utility
+
+### Changed
+
+- Refresh Recently shipped for the latest release of all five projects
+- Describe the Ordering Dashboard at v5.0 with its order plan and full claim lifecycle
+- Note StackVitals' generated security headers, Cloudflare Pages deploys, and GitHub OIDC collector role
+- Note QuotaStation's refreshable pricing catalog and how each client's quota is read
+- List Astro, Cloudflare Pages and DNS, security headers, and release automation among skills
+- Show QuotaStation's current dashboard, with its day and session views, in the screenshot
+
+### Fixed
+
+- Remove sideways scrolling on narrow phone screens
+
+### Security
+
+- Enforce a content security policy and send security headers on every page
+
 ## [1.6.1] - 2026-10-04
 
 ### Changed
@@ -120,7 +144,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Project cards for Fuel Tracker and Shared Bill with demo images
 - SEO metadata, robots.txt, sitemap.xml, favicon
 
-[Unreleased]: https://github.com/SteveWang92/stevewang.me/compare/v1.6.1...HEAD
+[Unreleased]: https://github.com/SteveWang92/stevewang.me/compare/v1.7.0...HEAD
+[1.7.0]: https://github.com/SteveWang92/stevewang.me/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/SteveWang92/stevewang.me/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/SteveWang92/stevewang.me/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/SteveWang92/stevewang.me/compare/v1.4.0...v1.5.0

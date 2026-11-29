@@ -49,8 +49,10 @@ Makes the positioning obvious within the first viewport:
 
 The core evidence page. Each card covers problem or purpose, solution, features, tech stack,
 status, and links when available. Cards: Digital Signage CMS, StackVitals, QuotaStation, Fuel
-Tracker, Shared Bill, and Ordering Dashboard. Each card has an `id` anchor the home page links
-to. Sales analytics work is represented on `/lab/`, not as a project card.
+Tracker, Shared Bill, and Ordering Dashboard. Each card's file name in the collection is its
+`id` anchor, which the home page links to; the home page's featured previews and Recently
+shipped strip are built from the same entries. Sales analytics work is represented on `/lab/`,
+not as a project card.
 
 ### Experience
 
@@ -69,10 +71,11 @@ lives inside the cost change impact tool.
 
 The lighter counterpart to Projects: smaller experiments and automation worth preserving,
 explicitly not headline projects. It is the home for reporting scripts and small tools that
-are not promoted into flagship projects.
+are not promoted into flagship projects, including developer tools such as the multi-repo
+release tool and the peripheral battery tray utility.
 
-- A short purpose line at the top signals the lower altitude and states that the scripts run
-  privately on internal data ("described here, not hosted").
+- A short purpose line at the top signals the lower altitude and states that the reporting
+  scripts run privately on internal data ("described here, not hosted").
 - Each entry is a `.detail-card` with a `project-meta` category eyebrow, a title, a
   `status-label` (for example "Private · in weekly use"), one paragraph on what it does and one
   on why it exists. No screenshots, tech-stack grids, or code links; that lighter weight keeps
@@ -109,14 +112,16 @@ projects. The card links stackvitals.dev, the stackvitals.app demo, and the GitH
 
 - Uptime, deploy health, cloud cost, AI/CI usage, and domain status
 - Opt-in adapters for HTTP health, deploy status (Amplify, GitHub Actions workflows,
-  Cloudflare Pages), AWS Cost Explorer, Supabase, Resend, OpenAI, GitHub Actions CI, and
-  Cloudflare domains
+  Cloudflare Pages), AWS Cost Explorer, AWS app backends (Cognito, DynamoDB), Supabase,
+  Resend, OpenAI, GitHub Actions CI, and Cloudflare domains
 - Needs Attention panel with project, provider, and error detail; 30-day response-time and
   uptime history; spend and usage trends
 - Resend reports sending-domain verification only — delivery counts are not collectable, so it
   is never described as email delivery stats
 - Aggregate-only collection, Supabase Auth with row-level security, scheduled GitHub Actions
   collectors, single-owner by design, AGPL-3.0
+- Amplify and Cloudflare Pages deployments send a generated content security policy and
+  security headers, which take in a custom-domain or self-hosted Supabase URL
 
 ### QuotaStation
 
@@ -125,7 +130,9 @@ carries a GitHub link, a link to the latest release, and the two `--demo` screen
 README.
 
 - Live subscription quota windows, reset times, historical token usage, model activity, and
-  API-equivalent cost for Codex and Claude Code over one normalized snapshot
+  API-equivalent cost for Codex and Claude Code over one normalized snapshot; Codex is read
+  through its CLI, and Claude Code quota through its optional status line
+- Costs priced from an embedded catalog that Settings can refresh, with stored costs settled
 - Tray quick panel, optional taskbar widget, dashboard, and a Claude Code status line laid out
   in Settings
 - Usage by day or by session, multi-machine usage and reset history through a shared folder, a
@@ -159,6 +166,8 @@ The current automation focus, built from daily purchasing work.
   Excel/ODS workbooks into local SQLite, several files in one run
 - Order quantities from target cover in weeks, reserve quantities, supplier MOQ, layer/pallet
   pricing, and packaging constraints, with category order-day cycles and a grouped summary
+- An Order Plan of every supplier's orders for the coming weeks, with stock on order counted
+  by purchase-order arrival date and suppliers orderable ahead of schedule
 - Must-order versus can-wait marking, a per-item cover cap, and committed quantities that net
   down recommendations
 - A weekly inter-branch replenishment order rounded to layers or pallets over safety stock,
@@ -167,7 +176,8 @@ The current automation focus, built from daily purchasing work.
   launch
 - Supplier order emails adjusted line by line and confirmed before they open; CSV/XLSX/PDF
   output and low-stock workbooks by buying group
-- Claims tracking with several rebates per supplier and reminders for every unclaimed period
+- Claims tracked from draft to settlement with numbered PDFs, review, credit-note, offset, and
+  dispute dates, several rebates per supplier, and reminders for every unclaimed period
 - Weekly sales reporting as a tab over the same database, so one sales import feeds purchasing
   and the weekly report
 
@@ -199,30 +209,34 @@ cards. Design tokens live in `:root` in `src/styles/global.css`.
 
 ## Scope
 
-A static Astro site with hard-coded HTML content, no runtime dependencies, and static build
-output. Out of scope: blog, CMS, contact form, photo gallery, authentication, analytics
-backend, dynamic project database, and a tool hosting platform.
+A static Astro site with no runtime dependencies and static build output. Project cards are
+data in the `projects` content collection (`src/content/projects/*.yaml`, one file per card)
+rendered by one `ProjectCard` template; the rest of the content is hard-coded HTML. Out of
+scope: blog, CMS, contact form, photo gallery, authentication, analytics backend, dynamic
+project database, and a tool hosting platform.
 
 ## Skill taxonomy
 
 Skills on `/experience/` are curated by confidence and purpose: the strongest capabilities
 first, and technologies used before grouped as working exposure.
 
-- **Core engineering:** Python, JavaScript, TypeScript, React, Redux / state management, React
-  Router, Node.js, REST API design, authentication / authorization, role-based access control,
-  form validation, file upload handling, image upload / asset management.
+- **Core engineering:** Python, JavaScript, TypeScript, React, Astro, Redux / state management,
+  React Router, Node.js, REST API design, authentication / authorization, role-based access
+  control, form validation, file upload handling, image upload / asset management.
 - **Backend & data:** MySQL, SQLite, Supabase (Auth, Postgres, row-level security), database
   schema design, database migration, CSV / Excel automation, report generation, data
   import/export, Pandas, NumPy, Swagger / OpenAPI, cron jobs.
-- **Production systems:** AWS Amplify, serverless AWS (Cognito, AppSync, DynamoDB, Lambda),
-  AWS EC2, S3, Route 53 / DNS, AWS-hosted web apps, Linux server administration, Ubuntu /
+- **Production systems:** AWS Amplify, serverless AWS (Cognito, API Gateway, AppSync, DynamoDB,
+  Lambda, AWS CDK), AWS EC2, S3, Route 53 / DNS, Cloudflare Pages and DNS, content security
+  policy and security headers, AWS-hosted web apps, Linux server administration, Ubuntu /
   CentOS, Bash / shell scripting, Docker, Docker Compose, Nginx, Git, GitHub, Bitbucket, GitHub
-  Actions, CircleCI, Bitbucket Pipelines.
+  Actions, Dependabot and release automation, CircleCI, Bitbucket Pipelines.
 - **Product integrations:** Stripe payment integration, subscription / license workflow, API
   integration, email notification systems, background jobs / scheduled tasks, monitoring /
   alerting, release management, environment configuration.
 - **Interface & devices:** admin dashboard UI, CMS development, digital signage systems,
-  device/screen management, Electron desktop apps, mobile-responsive UI, charting / data
+  device/screen management, Electron desktop apps, pywebview and PySide6 desktop apps, Tauri 2
+  and Rust with Windows taskbar integration, mobile-responsive UI, charting / data
   visualization, React Testing Library, ESLint / Prettier, SASS / SCSS.
 - **Working exposure:** CloudFront, webhooks, query optimization, log analysis, Nginx reverse
   proxy, SSL / HTTPS setup, Android TV and Samsung Tizen app support, AI API integration /

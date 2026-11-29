@@ -1,0 +1,35 @@
+order: 5
+title: Shared Bill
+category: Personal web app
+status: Private release
+featured:
+  summary: >-
+    Shared expense tracker with sign-in, groups with member roles and invites, weighted splits, settlement calculation, and completed transfers.
+  linkLabel: Read project notes
+sections:
+  - heading: Purpose
+    body: >-
+      Hosted app for recording shared expenses, splitting costs, and calculating who should pay whom.
+  - heading: Hosted Web App
+    body: >-
+      AWS-hosted sign-in, groups with member roles and invites, weighted expense splits, settlement calculation, completed transfer tracking, and English/Chinese UI. Settlement details export as a shareable PNG image.
+  - heading: Import Path
+    body: >-
+      Owner-only desktop JSON import keeps the original Electron data path useful while moving shared records into the hosted backend.
+  - heading: Tech Stack
+    body: >-
+      React, Vite, TypeScript, AWS Amplify Hosting with a content security policy and security headers, Cognito, rate-limited API Gateway, Lambda, DynamoDB, CDK, Electron, a shared settlement core, and Vitest unit/UI tests.
+screenshots:
+  - src: /assets/sharebill-expenses.png
+    alt: >-
+      Shared Bill expenses tab with an add-expense form and a list of recorded expenses showing payer, amount, and participants.
+    caption: Expense entry with participant selection
+  - src: /assets/sharebill-settlement.png
+    alt: >-
+      Shared Bill settlement tab showing a minimal transfer plan and a per-person paid, shared, and net balance table.
+    caption: Settlement plan and per-person balances
+shipped:
+  version: v1.7.4
+  date: 2026-11-29T06:54:47Z
+  note: >-
+    The hosted app enforces a content security policy, and its API is rate-limited.
