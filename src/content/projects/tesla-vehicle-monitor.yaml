@@ -1,0 +1,26 @@
+order: 7
+title: Tesla Vehicle Monitor
+category: Personal data platform
+status: Private release
+featured:
+  summary: >-
+    Self-hosted telemetry platform for one Tesla, turning the car's official data stream into trips, charging, battery, and cost reports.
+  linkLabel: Read project notes
+sections:
+  - heading: Purpose
+    body: >-
+      Keeps a complete, privately owned history of one car: where the energy goes, what each trip and charge costs, and how the battery ages. It records what the car streams through Tesla's official Fleet Telemetry and never polls or wakes it.
+  - heading: Dashboard
+    body: >-
+      Trips carry route, speed, energy, climb, and cost, and repeated routes can be compared. Charging sessions show the power curve, loss, and time-of-use cost, while battery pages follow health and break down what the car uses while parked. A timeline, calendar, maps, monthly reports, a maintenance log, and CSV export cover the rest, in English and Chinese. It installs on a phone as an app and sends optional notifications for charging, tyres, alerts, and maintenance.
+  - heading: Pipeline
+    body: >-
+      The car streams over mutual TLS to Tesla's open-source receiver, which passes records through Redis to a TypeScript service that stores every value in PostgreSQL. Trips, charges, and statistics are derived on request, so an improved rule applies to past data too. Each field's send rate is adjustable, with a monthly signal forecast that warns before usage exceeds Tesla's discount.
+  - heading: Tech Stack
+    body: >-
+      TypeScript, Node.js, React, Vite, PostgreSQL, Redis, ECharts, MapLibre, Docker Compose on Amazon Lightsail, Cloudflare Tunnel and Access, web push, and GitHub Actions deploys.
+shipped:
+  version: v1.4.0
+  date: 2026-12-24T17:33:33Z
+  note: >-
+    Parked energy lists cabin overheat protection and climate keeper modes separately, for past stops too.

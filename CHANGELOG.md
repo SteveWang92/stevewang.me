@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-25
+
+### Added
+
+- Add a Tesla Vehicle Monitor project card, also listed in Recently shipped
+
+### Changed
+
+- Refresh Recently shipped for the latest StackVitals, QuotaStation, and Ordering Dashboard releases
+- Describe the Ordering Dashboard at v7.1 with its ERP automation, price checks, and rebate rounds
+- Note StackVitals' Lightsail checks and its charts by day, week, month, or year
+- Note QuotaStation's daily pricing updates and its pause when the system clock moves
+- Show StackVitals' current overview and collector pages in the screenshots
+- List PostgreSQL, Lightsail, Cloudflare Tunnel and Access, and Playwright among skills
+
 ## [1.7.0] - 2026-11-29
 
 ### Added
@@ -144,7 +159,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Project cards for Fuel Tracker and Shared Bill with demo images
 - SEO metadata, robots.txt, sitemap.xml, favicon
 
-[Unreleased]: https://github.com/SteveWang92/stevewang.me/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/SteveWang92/stevewang.me/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/SteveWang92/stevewang.me/compare/v1.7.0...v1.8.0
 [1.7.0]: https://github.com/SteveWang92/stevewang.me/compare/v1.6.1...v1.7.0
 [1.6.1]: https://github.com/SteveWang92/stevewang.me/compare/v1.6.0...v1.6.1
 [1.6.0]: https://github.com/SteveWang92/stevewang.me/compare/v1.5.0...v1.6.0

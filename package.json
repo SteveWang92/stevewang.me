@@ -1,6 +1,6 @@
 {
   "name": "stevewang-me",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Steve Wang's personal project hub — a static Astro site.",
   "keywords": [
     "portfolio",
@@ -32,5 +32,11 @@
   },
   "dependencies": {
     "astro": "^7.4.13"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }
