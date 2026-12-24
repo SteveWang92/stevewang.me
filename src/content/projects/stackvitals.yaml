@@ -12,7 +12,7 @@ sections:
       Self-hosted dashboard for solo developers, combining uptime, deploy health, cloud cost, AI/CI usage, and domain status. A Needs Attention panel surfaces each warning with its project, provider, and error detail.
   - heading: Collectors
     body: >-
-      Scheduled, opt-in adapters cover HTTP health, Amplify, Cloudflare Pages, and GitHub Actions deploys, Cloudflare domains, AWS cost and Cognito/DynamoDB backend status, Supabase health, Resend verification, and OpenAI usage. The collector can assume its AWS role through GitHub OIDC, collector configuration owns the active inventory, and retained snapshots power 30-day health, spend, and usage trends.
+      Scheduled, opt-in adapters cover HTTP health, Amplify, Cloudflare Pages, and GitHub Actions deploys, Cloudflare domains, AWS cost and Cognito, DynamoDB, and Lightsail backend status, Supabase health, Resend verification, and OpenAI usage. The collector can assume its AWS role through GitHub OIDC, collector configuration owns the active inventory, and retained snapshots chart uptime, spend, OpenAI usage, and CI runtime by day, week, month, or year.
   - heading: Data Safety
     body: >-
       Collectors store aggregate signals only — never raw app records. Frontend login gates the dashboard before data renders, and Supabase RLS restricts reads to approved users. Amplify and Cloudflare Pages deployments send a content security policy and security headers generated from one script, which adds a custom-domain or self-hosted Supabase URL to the policy.
@@ -36,7 +36,7 @@ screenshots:
       StackVitals collector diagnostics showing run history and provider health status.
     caption: Collector diagnostics across providers
 shipped:
-  version: v1.10.0
-  date: 2026-11-29T06:56:52Z
+  version: v1.12.1
+  date: 2026-12-24T17:28:30Z
   note: >-
-    The generated CSP accepts custom-domain and self-hosted Supabase URLs, and spend charts cover the whole billing period.
+    Spend, OpenAI usage, CI runtime, and uptime chart by day, week, month, or year.
