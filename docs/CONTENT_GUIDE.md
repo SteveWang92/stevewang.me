@@ -92,10 +92,11 @@ release tool and the peripheral battery tray utility.
 ## Project framing
 
 Keep the public focus on Digital Signage CMS as credible production full-stack experience,
-Fuel Tracker, Shared Bill, and Tesla Vehicle Monitor as live personal products, StackVitals
-and QuotaStation as released open-source products, and Ordering Dashboard as the current
-purchasing automation focus. Reporting scripts stay supporting background on `/lab/`; a sales
-analytics plan is not featured as a standalone project until it is a more complete tool.
+Shared Bill and Tesla Vehicle Monitor as live personal products, Fuel Tracker as a completed,
+archived product, StackVitals and QuotaStation as released open-source products, and Ordering
+Dashboard as the current purchasing automation focus. Reporting scripts stay supporting
+background on `/lab/`; a sales analytics plan is not featured as a standalone project until it
+is a more complete tool.
 
 ### Digital Signage CMS
 
@@ -146,14 +147,15 @@ README.
 
 ### Fuel Tracker
 
-A live personal product and AI/API practice project, built because store apps felt too heavy
-or missed wanted features.
+A completed, archived personal product and AI/API practice project, built because store apps
+felt too heavy or missed wanted features. The final release is an offline Windows app; the
+cloud web app and AI photo reading belong to version 1 and are described as such.
 
-- AI reads receipt photos for litres, pump price, total, fuel grade, brand, station, and
-  purchase time, and reads the odometer from a dashboard photo
+- Version 1 AI read receipt photos for litres, pump price, total, fuel grade, brand, station,
+  and purchase time, and read the odometer from a dashboard photo
 - History checks, filtering and search, bulk delete, and a CSV export/import round trip
 - Keyboard and screen-reader accessibility
-- Cloud web build on AWS Amplify and a portable Windows build, in daily personal use
+- Version 1 cloud web build on AWS Amplify beside the portable Windows build
 
 ### Shared Bill
 
@@ -205,8 +207,8 @@ A private, live telemetry platform for one car, built on Tesla's official Fleet 
   branches, suppliers or brands handled, internal portal names, internal codes, or private
   workflow detail. Keep future purchasing tools framed as practical workflow tooling, not a
   finished enterprise platform.
-- Fuel Tracker, Shared Bill, and Tesla Vehicle Monitor are deployed and in personal use but
-  not publicly released. Their cards carry a "Private release" status and link to no app URL.
+- Shared Bill and Tesla Vehicle Monitor are deployed and in personal use but not publicly
+  released. Their cards carry a "Private release" status and link to no app URL.
   Rows and cards link to `/projects/` anchors, never to private app URLs.
 - Position sales reporting as automation and operational visibility, not a data analyst claim.
 - Do not mention job hunting, open-to-work status, or a near-term role change. Long-term
@@ -286,8 +288,7 @@ first, and technologies used before grouped as working exposure.
 - The home page explains the project hub positioning in under 10 seconds.
 - Projects are visible without needing a blog or about page.
 - Digital Signage CMS reads as credible production full-stack work.
-- Fuel Tracker, Shared Bill, and Tesla Vehicle Monitor read as live software without linking to
-  them.
+- Shared Bill and Tesla Vehicle Monitor read as live software without linking to them.
 - Sales analytics and procurement work read as real business tooling, even when unfinished.
 - The Experience page shows outcomes rather than a static resume dump.
 - The site works on desktop and mobile, and `npm run build` passes.

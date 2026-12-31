@@ -1,10 +1,10 @@
 order: 4
 title: Fuel Tracker
 category: Personal product
-status: Private release
+status: Archived
 featured:
   summary: >-
-    Fuel logging with AI receipt extraction, shipped as a cloud web app and a portable desktop build with English/Chinese UI.
+    Completed fuel logging project: an AWS web app with AI receipt extraction, finished as an offline Windows app.
   linkLabel: Read project notes
 sections:
   - heading: Problem
@@ -12,13 +12,13 @@ sections:
       Off-the-shelf fuel apps felt heavy and missed wanted features, so refill records never stayed consistent.
   - heading: Solution
     body: >-
-      Cloud web and portable Windows builds share AI-assisted logging, English/Chinese UI, and independent region, currency, and unit settings. Advisory history checks flag likely mistakes, missed fills, and unusual consumption, and history filters by date range, grade, brand, and station with free-text search across brand, station, and notes. Fills can be deleted in bulk and exported to CSV and imported back, and forms, dialogs, and charts work fully by keyboard and screen reader.
+      The final release is an offline portable Windows app with English/Chinese UI and independent region, currency, and unit settings. Version 1 also ran as a cloud web app with AI-assisted logging, retired once the project was complete. Advisory history checks flag likely mistakes, missed fills, and unusual consumption, and history filters by date range, grade, brand, and station with free-text search across brand, station, and notes. Fills can be deleted in bulk and exported to CSV and imported back, and forms, dialogs, and charts work fully by keyboard and screen reader.
   - heading: AI Extraction
     body: >-
-      Receipt photos prefill litres, pump price, fuel grade, brand, station, and purchase time across Australian and Chinese formats, and a dashboard photo fills the odometer reading with a cropped preview. Settings breaks cloud token usage down by model with an estimated cost.
+      In version 1, receipt photos prefilled litres, pump price, fuel grade, brand, station, and purchase time across Australian and Chinese formats, and a dashboard photo filled the odometer reading with a cropped preview. Settings broke cloud token usage down by model with an estimated cost.
   - heading: Tech Stack
     body: >-
-      React, TypeScript, Vite, Vitest, Electron portable build, AWS Amplify Hosting with a content security policy and security headers, Cognito auth, AppSync/DynamoDB data, Lambda receipt extraction.
+      React, TypeScript, Vite, Vitest, Dexie/IndexedDB, Electron portable build; version 1 added AWS Amplify Hosting with a content security policy and security headers, Cognito auth, AppSync/DynamoDB data, Lambda receipt extraction.
 screenshots:
   - src: /assets/fueltracker-overview.png
     alt: >-
@@ -27,9 +27,9 @@ screenshots:
   - src: /assets/fueltracker-ai-entry.png
     alt: >-
       Fuel Tracker add-fill screen showing AI receipt extraction filling fuel details.
-    caption: AI-assisted receipt entry
+    caption: AI-assisted receipt entry in version 1
 shipped:
-  version: v1.9.1
-  date: 2026-11-29T06:55:56Z
+  version: v2.0.0
+  date: 2026-12-31T09:58:22Z
   note: >-
-    Every page enforces a content security policy, and manual edits survive reading another photo.
+    Finished as an offline Windows app, with every record stored on the computer.

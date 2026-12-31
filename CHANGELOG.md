@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Mark Fuel Tracker as archived, finished as an offline Windows app
+
 ## [1.8.0] - 2026-12-25
 
 ### Added
